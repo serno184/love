@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>To My Love</title>
+    <title>感恩有您</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            /* 将原本的浪漫深蓝，改成了温馨的深褐/暖金渐变背景 */
+            background: linear-gradient(135deg, #2b1a10, #4a3525, #1f1410);
             color: #fff;
             font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
             height: 100vh;
@@ -29,15 +30,15 @@
         .container {
             z-index: 1;
             text-align: center;
-            padding: 20px;
+            padding: 25px 20px;
             width: 90%;
             max-width: 400px;
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 215, 0, 0.2); /* 暖金色边框 */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
             opacity: 0;
             transition: opacity 2s ease;
         }
@@ -45,29 +46,31 @@
         .title {
             font-size: 24px;
             margin-bottom: 20px;
-            color: #ff9a9e;
-            text-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+            color: #ffd700; /* 金色标题 */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            font-weight: bold;
         }
 
         .text {
             font-size: 16px;
             line-height: 1.8;
             margin-bottom: 30px;
-            min-height: 100px;
+            min-height: 120px;
             text-align: left;
             text-indent: 2em;
+            color: #f0e6d2;
         }
 
         .btn {
-            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
-            color: white;
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            color: #2b1a10;
             border: none;
             padding: 12px 30px;
             border-radius: 25px;
             font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
             transition: transform 0.2s, box-shadow 0.2s;
             opacity: 0;
             pointer-events: none;
@@ -82,9 +85,9 @@
     <canvas id="stars"></canvas>
     
     <div class="container" id="card">
-        <div class="title">To My Love</div>
+        <div class="title">感恩有您</div>
         <div class="text" id="typing-text"></div>
-        <button class="btn" id="heart-btn" onclick="showLove()">❤️ 点击接收我的心意 ❤️</button>
+        <button class="btn" id="heart-btn" onclick="showLove()">❤️ 点击查收我的感恩 ❤️</button>
     </div>
 
     <script>
@@ -103,14 +106,14 @@
                     x: Math.random() * width,
                     y: Math.random() * height,
                     radius: Math.random() * 1.5,
-                    speed: Math.random() * 0.5 + 0.1
+                    speed: Math.random() * 0.3 + 0.1
                 });
             }
         }
 
         function animate() {
             ctx.clearRect(0, 0, width, height);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillStyle = 'rgba(255, 215, 0, 0.6)'; // 金色星光
             stars.forEach(star => {
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
@@ -126,8 +129,8 @@
         animate();
 
         // --- 打字机效果逻辑 ---
-                // --- 打字机效果逻辑 ---
-        const textStr = "遇见你之后，我才发现，原来平淡的日子也可以闪闪发光。\n\n都说陪伴是最长情的告白，那我想对你说：未来的每一天，我都想和你一起度过。\n\n我爱你。\n\n谢谢你出现在我的生命里，点一下，收下我永不过期的爱意。";
+        // 修改成了感恩父母的文案，换行用 \n\n
+        const textStr = "时光荏苒，岁月如梭。\n\n感谢你们，给了我生命，用无私的爱将我抚养长大。\n\n你们是我人生中最温暖的避风港。曾经你们牵着我的手教我走路，未来换我搀扶着你们慢慢变老。\n\n千言万语汇成一句：爸爸妈妈，辛苦了，我爱你们！";
         const textElement = document.getElementById('typing-text');
         const btn = document.getElementById('heart-btn');
         let index = 0;
@@ -160,8 +163,8 @@
             btn.style.display = 'none';
             const card = document.getElementById('card');
             
-            // 将卡片内容替换为爆炸爱心特效
-            card.innerHTML = '<div style="font-size: 80px; animation: beat 1s infinite;">❤️</div><p style="margin-top:20px; font-size: 18px; color: #ff9a9e;">我也爱你！</p>';
+            // 将卡片内容替换为感恩话语
+            card.innerHTML = '<div style="font-size: 60px; animation: beat 1s infinite;">❤️</div><p style="margin-top:20px; font-size: 18px; color: #ffd700; font-weight: bold;">谢谢你们，我爱你们！</p>';
             
             // 满屏飘心动画
             for(let i=0; i<50; i++){
@@ -171,7 +174,7 @@
 
         function createHeart() {
             const heart = document.createElement('div');
-            heart.innerHTML = '❤️';
+            heart.innerHTML = '❤️'; // 你也可以把它换成 🌸 (花朵)
             heart.style.position = 'fixed';
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.bottom = '-50px';
