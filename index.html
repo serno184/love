@@ -1,1 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>To My Love</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
+        /* 星空背景 */
+        #stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+            text-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+        }
+
+        .text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            min-height: 100px;
+            text-align: left;
+            text-indent: 2em;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="stars"></canvas>
+    
+    <div class="container" id="card">
+        <div class="title">To My Love</div>
+        <div class="text" id="typing-text"></div>
+        <button class="btn" id="heart-btn" onclick="showLove()">❤️ 点击接收我的心意 ❤️</button>
+    </div>
+
+    <script>
+        // --- 星空背景逻辑 ---
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 100; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.5,
+                    speed: Math.random() * 0.5 + 0.1
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+                star.y += star.speed;
+                if (star.y > height) star.y = 0;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animate();
+
+        // --- 打字机效果逻辑 ---
+        const textStr = "在这个浩瀚的宇宙里，能遇见你，是我最大的幸运。\n\n我想牵着你的手，一起走过春夏秋冬，看遍世间繁华。\n\n你愿意，做我的女朋友吗？";
+        const textElement = document.getElementById('typing-text');
+        const btn = document.getElementById('heart-btn');
+        let index = 0;
+
+        // 页面加载后淡入卡片
+        setTimeout(() => {
+            document.getElementById('card').style.opacity = 1;
+            startTyping();
+        }, 500);
+
+        function startTyping() {
+            if (index < textStr.length) {
+                let char = textStr.charAt(index);
+                if (char === '\n') {
+                    textElement.innerHTML += '<br>';
+                } else {
+                    textElement.innerHTML += char;
+                }
+                index++;
+                setTimeout(startTyping, 150); // 打字速度：150毫秒一个字
+            } else {
+                // 打字结束，显示按钮
+                btn.style.opacity = 1;
+                btn.style.pointerEvents = 'auto';
+            }
+        }
+
+        // --- 点击按钮后的特效 ---
+        function showLove() {
+            btn.style.display = 'none';
+            const card = document.getElementById('card');
+            
+            // 将卡片内容替换为爆炸爱心特效
+            card.innerHTML = '<div style="font-size: 80px; animation: beat 1s infinite;">❤️</div><p style="margin-top:20px; font-size: 18px; color: #ff9a9e;">我也爱你！</p>';
+            
+            // 满屏飘心动画
+            for(let i=0; i<50; i++){
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'transform 3s linear, opacity 3s ease';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+    
+    <!-- 添加爱心跳动CSS -->
+    <style>
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</body>
+</html>
